@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET Hindi Pedagogy – Part 4 (Application)</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:10px}
+.container{max-width:900px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+h2{text-align:center;color:#2c3e50}
+.timer{text-align:center;font-size:18px;color:#c0392b;font-weight:bold;margin-bottom:15px}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ddd}
+.question p{font-weight:bold}
+.options label{display:block;margin:6px 0;cursor:pointer}
+.correct{background:#d4edda;padding:5px}
+.wrong{background:#f8d7da;padding:5px}
+button{width:100%;padding:12px;font-size:16px;background:#8e44ad;color:#fff;border:none;border-radius:5px}
+.result{text-align:center;font-size:18px;font-weight:bold;margin-top:20px}
+footer{text-align:center;font-weight:bold;margin-top:30px}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>TS TET Paper II – Hindi Pedagogy (PART – 4)<br>Application Based MCQs</h2>
+
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+{q:"एक शिक्षक पढ़ाते समय छात्रों की प्रतिक्रिया देखकर तुरंत उदाहरण बदल देता है। यह किस प्रकार का मूल्यांकन है?",
+o:["Summative","Formative","Diagnostic","Norm-referenced"],a:1},
+
+{q:"कक्षा में हिंदी बोलने में झिझकने वाले छात्र के लिए शिक्षक समूह चर्चा कराता है। यह किस उद्देश्य से है?",
+o:["अनुशासन","संप्रेषण कौशल विकास","परीक्षा तैयारी","समय व्यतीत"],a:1},
+
+{q:"पाठ के अंत में छोटे प्रश्न पूछकर शिक्षक समझ जाँचता है। यह उदाहरण है –",
+o:["Summative evaluation","Formative evaluation","Annual test","Ranking"],a:1},
+
+{q:"छात्र बार-बार वाक्य रचना में गलती कर रहा है। शिक्षक अतिरिक्त अभ्यास पत्र देता है। यह क्या है?",
+o:["Punishment","Remedial teaching","Summative test","Drill only"],a:1},
+
+{q:"शिक्षक कविता पढ़ाते समय ऑडियो क्लिप का उपयोग करता है ताकि लय समझ आए। यह किसका प्रयोग है?",
+o:["Lecture method","ICT","Translation","Memory method"],a:1},
+
+{q:"कक्षा में अलग-अलग स्तर के छात्रों के लिए अलग कार्य देना किस सिद्धांत पर आधारित है?",
+o:["Uniformity","Individual differences","Discipline","Evaluation"],a:1},
+
+{q:"छात्र की प्रगति जानने के लिए शिक्षक नोटबुक जाँच और मौखिक प्रश्न करता है। यह है –",
+o:["Summative","Continuous evaluation","Annual exam","Ranking"],a:1},
+
+{q:"हिंदी पाठ को समझाने के लिए शिक्षक चित्रों का प्रयोग करता है। यह किसका उदाहरण है?",
+o:["Textbook centered","TLM usage","Translation","Grammar drill"],a:1},
+
+{q:"एक छात्र पढ़ सकता है लेकिन बोल नहीं पा रहा। शिक्षक संवाद गतिविधि देता है। उद्देश्य क्या है?",
+o:["Writing सुधार","Speaking skill विकास","Grammar","Discipline"],a:1},
+
+{q:"पाठ के दौरान छात्र की गलती को तुरंत न रोककर अंत में समझाना किसलिए?",
+o:["डर पैदा करने","प्रवाह बनाए रखने","समय बचाने","अनुशासन"],a:1},
+
+{q:"कक्षा में रोल प्ले करवाकर भाषा सिखाना किस पद्धति का उदाहरण है?",
+o:["Lecture","Activity based learning","Translation","Memory"],a:1},
+
+{q:"शिक्षक कमजोर छात्रों के लिए अलग समय निकालता है। यह किससे संबंधित है?",
+o:["Formative","Remedial teaching","Summative","Ranking"],a:1},
+
+{q:"छात्र की भाषा त्रुटियों को नोट करके योजना बनाना कहलाता है –",
+o:["Punishment","Error analysis","Drill","Translation"],a:1},
+
+{q:"शिक्षक ऑनलाइन वीडियो दिखाकर कविता का भाव समझाता है। यह दर्शाता है –",
+o:["Traditional teaching","ICT integration","Grammar focus","Exam focus"],a:1},
+
+{q:"कक्षा में प्रश्नोत्तर से सीखने की स्थिति जानना किसका भाग है?",
+o:["Summative","Assessment for learning","Final exam","Ranking"],a:1},
+
+{q:"छात्र को स्वयं अपनी गलती सुधारने का अवसर देना किसे बढ़ाता है?",
+o:["डर","आत्मविश्वास","अनुशासन","अंक"],a:1},
+
+{q:"शिक्षक सीखने के दौरान फीडबैक देता है। इसका उद्देश्य –",
+o:["अंक देना","सीख में सुधार","रैंक","डर"],a:1},
+
+{q:"कविता शिक्षण में चित्र, संगीत, अभिनय का संयुक्त प्रयोग कहलाता है –",
+o:["Lecture","Multisensory learning","Translation","Drill"],a:1},
+
+{q:"यदि छात्र अपेक्षित स्तर नहीं पहुँचा है तो शिक्षक रणनीति बदलता है। यह दर्शाता है –",
+o:["Rigid teaching","Reflective teaching","Punishment","Exam focus"],a:1},
+
+{q:"छात्रों की रुचि बढ़ाने के लिए क्विज़, खेल का उपयोग किस उद्देश्य से?",
+o:["मनोरंजन","Active learning","समय नष्ट","अनुशासन"],a:1},
+
+{q:"शिक्षक पाठ से पहले पूर्वज्ञान से प्रश्न पूछता है। इसका कारण –",
+o:["डर","संबंध स्थापित करना","समय भरना","परीक्षा"],a:1},
+
+{q:"कमजोर छात्र को सरल कार्य और धीरे-धीरे कठिन कार्य देना कहलाता है –",
+o:["Uniform teaching","Scaffolding","Punishment","Ranking"],a:1},
+
+{q:"छात्र की भाषा प्रगति को रिकॉर्ड में रखना किसका उदाहरण है?",
+o:["Teaching","Documentation","Punishment","Translation"],a:1},
+
+{q:"कक्षा में मोबाइल/प्रोजेक्टर का सीमित व उद्देश्यपूर्ण प्रयोग क्यों?",
+o:["मनोरंजन","सीख को प्रभावी बनाने","समय नष्ट","डर"],a:1},
+
+{q:"यदि अधिकांश छात्र उत्तर नहीं दे पा रहे, शिक्षक दोबारा समझाता है। यह है –",
+o:["Summative","Formative decision","Punishment","Ranking"],a:1},
+
+{q:"छात्रों को जोड़ी में काम करने देना किसे बढ़ाता है?",
+o:["डर","सहयोग व संप्रेषण","अनुशासन","रटना"],a:1},
+
+{q:"मूल्यांकन को सीखने का हिस्सा मानना कहलाता है –",
+o:["Assessment of learning","Assessment for learning","Final test","Ranking"],a:1},
+
+{q:"शिक्षक TLM का चयन पाठ के उद्देश्य अनुसार करता है। यह दर्शाता है –",
+o:["Random teaching","Planned teaching","Punishment","Exam focus"],a:1},
+
+{q:"यदि छात्र बार-बार वही गलती करे तो शिक्षक क्या करेगा?",
+o:["डांटेगा","अतिरिक्त अभ्यास व मार्गदर्शन","अनदेखा","अंक काटेगा"],a:1},
+
+{q:"सीखने की प्रक्रिया में छात्र को सक्रिय बनाना मुख्यतः किससे संभव है?",
+o:["Lecture","Activity based approach","Punishment","Translation"],a:1}
+];
+
+questions.forEach((q,i)=>{
+document.write(`<div class="question">
+<p>Q${i+1}. ${q.q}</p>
+${q.o.map((op,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${op}</label>`).join("")}
+</div>`);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+</div>
+
+<script>
+let t=20*60;
+const timer=document.getElementById("timer");
+const intv=setInterval(()=>{
+let m=Math.floor(t/60),s=t%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+t--;
+if(t<0){clearInterval(intv);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let sel=document.querySelector(`input[name=q${i}]:checked`);
+if(sel){
+document.getElementsByName(`q${i}`).forEach(r=>{
+if(r.checked && r.value==q.a){score++;r.parentElement.classList.add("correct");}
+else if(r.checked){r.parentElement.classList.add("wrong");}
+});
+}
+});
+document.getElementById("result").innerHTML=
+`Score: ${score}/30 <br> Percentage: ${(score/30*100).toFixed(2)}%`;
+}
+</script>
+
+</body>
+</html>
